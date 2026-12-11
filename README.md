@@ -10,6 +10,7 @@ FreshPress is a React storefront and role-based workspace app using Supabase Aut
 4. Run `npm install`, then `npm run dev`.
 
 The browser app uses only the Supabase anon/publishable key. Never put a service-role key in a `VITE_*` variable.
+Vercel deployments use `vercel.json` to route direct requests such as `/admin` through the React app.
 
 The schema creates a public `juice-images` Storage bucket with a 5 MB image limit (JPEG, PNG, WebP, or AVIF). Shop partners upload images from their menu panel; objects are stored under their store ID, and RLS prevents partners from writing to another store's folder. Public bucket URLs are used to display the menu images. If you already set up Supabase before adding image storage, run the updated `supabase/schema.sql` in the SQL Editor.
 
