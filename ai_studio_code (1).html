@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FreshPress — Nearby Juice Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-orange-200 relative min-h-screen">
+
+  <!-- Attractive Ambient Top Background Image Layer -->
+  <div class="fixed inset-x-0 top-0 h-[440px] -z-10 pointer-events-none overflow-hidden">
+    <img 
+      src="https://images.unsplash.com/photo-1517260739337-6799d239ce83?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxjb2xsZWN0aW9uLXBhZ2V8MTB8NDU0ODA4NHx8ZW58MHx8fHx8" 
+      alt="Citrus slices backdrop" 
+      class="w-full h-full object-cover opacity-[0.14] scale-105 blur-[1px]"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-orange-50/60 via-slate-50/85 to-slate-50"></div>
+  </div>
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Brand + Nearby Store Selector -->
+      <div class="flex items-center gap-3.5 min-w-0">
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-white text-xl shadow-md shadow-orange-500/25">
+            🍊
+          </div>
+          <div class="hidden sm:block">
+            <h1 class="font-extrabold text-lg tracking-tight leading-none text-slate-900">FreshPress</h1>
+            <p class="text-[11px] font-semibold text-emerald-600">100% Cold-Pressed</p>
+          </div>
+        </a>
+
+        <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+
+        <!-- Store Dropdown Trigger -->
+        <button onclick="toggleStoreModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-slate-100/80 transition text-left min-w-0">
+          <svg class="w-4 h-4 text-orange-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+          <div class="truncate">
+            <div class="flex items-center gap-1">
+              <span id="active-store-name" class="text-xs sm:text-sm font-bold text-slate-800 truncate">Indiranagar Juice Bar</span>
+              <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+            </div>
+            <p id="active-store-meta" class="text-[11px] text-slate-500 truncate">0.6 km • Delivery in 15 mins</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Desktop Search Bar -->
+      <div class="hidden md:flex flex-1 max-w-md relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+        <input id="search-input-desktop" type="text" placeholder="Search watermelon, ABC detox, smoothies..." 
+          oninput="handleSearch(this.value)"
+          class="w-full pl-10 pr-4 py-2 bg-slate-100/90 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-orange-300 rounded-xl text-sm outline-none transition" />
+      </div>
+
+      <!-- Desktop Cart Trigger (Hidden on small mobile since Bottom Nav has Cart) -->
+      <button onclick="toggleCart(true)" class="hidden md:flex relative items-center gap-2.5 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-2xl text-sm font-semibold transition shadow-sm shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+        </svg>
+        <span>Cart</span>
+        <span id="nav-cart-count" class="bg-orange-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+
+      <!-- Mobile Promo Pill in Header -->
+      <span class="md:hidden inline-flex items-center gap-1 bg-orange-50 border border-orange-200 text-orange-600 text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0">
+        ⚡ 15m
+      </span>
+    </div>
+
+    <!-- Mobile Search Bar -->
+    <div id="mobile-search-wrapper" class="md:hidden px-4 pb-3">
+      <div class="relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+        <input id="search-input-mobile" type="text" placeholder="Search fresh juices, smoothies & bowls..." 
+          oninput="handleSearch(this.value)"
+          class="w-full pl-10 pr-4 py-2.5 bg-slate-100/90 rounded-2xl text-sm outline-none focus:bg-white focus:ring-2 focus:ring-orange-400 transition" />
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-36 md:pb-14">
+
+    <!-- Real Photo Hero Banner -->
+    <section class="relative overflow-hidden rounded-3xl min-h-[290px] sm:min-h-[340px] flex items-center p-6 sm:p-10 mb-8 shadow-xl shadow-orange-900/10">
+      <!-- Real Background Photo -->
+      <img 
+        src="https://images.unsplash.com/photo-1622597467821-df79dcb4f94d?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+        alt="Fresh tropical juices and fruits" 
+        class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+      />
+      <!-- Rich Gradient Scrim for Crisp Readability -->
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/70 to-orange-950/35"></div>
+
+      <div class="relative z-10 max-w-xl text-white">
+        <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Squeezed fresh after you order
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] mb-3">
+          Pure Fruit. Zero Preservatives. <span class="text-amber-400">Delivered Chilled.</span>
+        </h2>
+        <p class="text-slate-200 text-sm sm:text-base mb-6 max-w-md">
+          Get <strong>20% OFF</strong> your first cold-pressed order from your nearby hub. Use code 
+          <span class="bg-amber-400 text-slate-950 font-extrabold px-2 py-0.5 rounded-md ml-1">FRESH20</span>
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#menu-section" class="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white px-6 py-3 rounded-2xl text-sm font-bold transition shadow-lg shadow-orange-500/30">
+            Explore Menu
+          </a>
+          <button onclick="toggleStoreModal()" class="flex items-center gap-2 text-xs font-semibold bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 px-4 py-3 rounded-2xl transition">
+            <span>📍 Switch Nearby Store</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Floating Glassmorphic Highlight Card (Desktop) -->
+      <div class="hidden lg:flex absolute right-8 bottom-8 z-10 bg-white/15 backdrop-blur-xl border border-white/25 rounded-2xl p-3.5 items-center gap-3.5 text-white shadow-2xl">
+        <img 
+          src="https://images.unsplash.com/photo-1707217361278-02cf3c6615f8?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+          alt="Orange Juice" 
+          class="w-14 h-14 rounded-xl object-cover border border-white/30"
+        />
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Today's Fresh Pick</p>
+          <p class="font-bold text-sm">Valencia Orange Sunrise</p>
+          <p class="text-xs text-slate-200">★ 4.9 • 112 kcal • ₹130</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Pills & Dietary Filter -->
+    <section id="menu-section" class="scroll-mt-24 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- No Added Sugar Toggle -->
+      <label class="inline-flex items-center gap-2.5 cursor-pointer bg-white px-3.5 py-2 rounded-2xl border border-slate-200/80 shadow-xs shrink-0 self-start sm:self-auto">
+        <input id="sugar-free-toggle" type="checkbox" onchange="toggleSugarFree(this.checked)" class="sr-only peer" />
+        <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500 relative"></div>
+        <span class="text-xs font-semibold text-slate-700">No Added Sugar Only</span>
+      </label>
+    </section>
+
+    <!-- Menu Grid -->
+    <section class="mb-12">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="menu-heading" class="text-xl font-extrabold text-slate-900">Freshly Squeezed Menu</h3>
+        <span id="item-count-label" class="text-xs font-semibold text-slate-500"></span>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Product cards injected by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200/60">
+        <div class="text-5xl mb-3">🍹</div>
+        <h4 class="text-lg font-bold text-slate-800">No drinks matched your search</h4>
+        <p class="text-sm text-slate-500 mt-1 mb-4">Try clearing filters or searching for another fruit.</p>
+        <button onclick="resetFilters()" class="px-4 py-2 bg-orange-500 text-white rounded-xl text-sm font-semibold hover:bg-orange-600 transition">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- Attractive Orchard Background Quality Strip -->
+    <section class="relative overflow-hidden rounded-3xl p-6 sm:p-10 text-white shadow-lg">
+      <img 
+        src="https://images.unsplash.com/photo-1715466913804-3b2f4b89c19e?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+        alt="Fresh oranges and lemons with leaves" 
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/90 via-slate-900/80 to-slate-900/50"></div>
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-lg">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/30 text-emerald-300 text-xs font-bold mb-3">
+            Farm-to-Bottle Promise
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold mb-2">Cold-Pressed in Glass, Never Heat Pasteurized</h3>
+          <p class="text-sm text-slate-200">Our hydraulic press extracts 3x more live vitamins and enzymes from locally sourced Indian orchards every morning.</p>
+        </div>
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0 text-center">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5">
+            <div class="text-xl font-extrabold text-amber-400">0%</div>
+            <div class="text-[11px] text-slate-200 font-medium">Added Water</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5">
+            <div class="text-xl font-extrabold text-emerald-400">100%</div>
+            <div class="text-[11px] text-slate-200 font-medium">Raw Fruits</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5">
+            <div class="text-xl font-extrabold text-orange-400">15m</div>
+            <div class="text-[11px] text-slate-200 font-medium">Chilled Drop</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Floating Mini-Cart Pill (Positioned cleanly ABOVE the bottom nav) -->
+  <div id="mobile-cart-bar" class="hidden fixed bottom-[76px] inset-x-4 z-30 md:hidden">
+    <button onclick="toggleCart(true)" class="w-full bg-slate-900/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span id="mobile-bar-qty" class="bg-orange-500 text-xs font-bold px-2.5 py-1 rounded-lg">0 items</span>
+        <span id="mobile-bar-total" class="font-bold text-sm">₹0</span>
+      </div>
+      <span class="text-xs font-extrabold text-amber-400 flex items-center gap-1">
+        Checkout Now &rarr;
+      </span>
+    </button>
+  </div>
+
+  <!-- Sleek Mobile Bottom Navigation Bar -->
+  <nav aria-label="Mobile Bottom Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/90 backdrop-blur-xl border-t border-slate-200/80 shadow-[0_-6px_25px_rgba(15,23,42,0.06)] pb-safe">
+    <div class="grid grid-cols-5 h-16 max-w-md mx-auto px-1">
+      <!-- Home -->
+      <button onclick="setMobileNav('home')" data-nav="home" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-orange-600 transition">
+        <div class="nav-pill px-3 py-1 rounded-full bg-orange-100/80 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+          </svg>
+        </div>
+        <span class="text-[10px] font-bold">Home</span>
+      </button>
+
+      <!-- Menu -->
+      <button onclick="setMobileNav('menu')" data-nav="menu" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 transition">
+        <div class="nav-pill px-3 py-1 rounded-full transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+          </svg>
+        </div>
+        <span class="text-[10px] font-semibold">Menu</span>
+      </button>
+
+      <!-- Search -->
+      <button onclick="setMobileNav('search')" data-nav="search" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 transition">
+        <div class="nav-pill px-3 py-1 rounded-full transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </div>
+        <span class="text-[10px] font-semibold">Search</span>
+      </button>
+
+      <!-- Nearby -->
+      <button onclick="setMobileNav('nearby')" data-nav="nearby" class="mobile-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 transition">
+        <div class="nav-pill px-3 py-1 rounded-full transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+        </div>
+        <span class="text-[10px] font-semibold">Nearby</span>
+      </button>
+
+      <!-- Cart -->
+      <button onclick="setMobileNav('cart')" data-nav="cart" class="mobile-nav-btn relative flex flex-col items-center justify-center gap-1 text-slate-500 transition">
+        <div class="nav-pill px-3 py-1 rounded-full relative transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+          </svg>
+          <span id="mobile-nav-cart-badge" class="hidden absolute -top-0.5 right-1 bg-orange-500 text-white text-[9px] font-extrabold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">0</span>
+        </div>
+        <span class="text-[10px] font-semibold">Cart</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Customization Modal -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/55 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
+      <div class="p-5 flex items-center justify-between border-b border-slate-100">
+        <div class="flex items-center gap-3.5">
+          <img id="modal-img" src="" alt="" class="w-16 h-16 rounded-2xl object-cover bg-orange-50 shrink-0" />
+          <div>
+            <h4 id="modal-title" class="font-extrabold text-lg text-slate-900 leading-tight">Drink Name</h4>
+            <p id="modal-base-price" class="text-sm font-semibold text-slate-500 mt-0.5">₹120</p>
+          </div>
+        </div>
+        <button onclick="closeCustomModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">&times;</button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[60vh] overflow-y-auto">
+        <!-- Size -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Cup Size</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="selectOption('size', 'Regular (300ml)', 0)" data-opt-size="Regular (300ml)" class="opt-btn-size border-2 border-orange-500 bg-orange-50 text-orange-700 rounded-xl p-3 text-left transition">
+              <div class="font-bold text-sm">Regular</div>
+              <div class="text-xs opacity-80">300 ml • Base</div>
+            </button>
+            <button type="button" onclick="selectOption('size', 'Large (500ml)', 50)" data-opt-size="Large (500ml)" class="opt-btn-size border border-slate-200 hover:border-slate-300 rounded-xl p-3 text-left transition">
+              <div class="font-bold text-sm">Large</div>
+              <div class="text-xs text-slate-500">500 ml • +₹50</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ice & Sugar -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Ice Level</label>
+            <select id="opt-ice" class="w-full bg-slate-100 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-orange-400">
+              <option value="No Ice (Pure)">No Ice (Pure)</option>
+              <option value="Less Ice" selected>Less Ice</option>
+              <option value="Regular Ice">Regular Ice</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Sweetness</label>
+            <select id="opt-sugar" class="w-full bg-slate-100 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-orange-400">
+              <option value="No Added Sugar" selected>No Added Sugar</option>
+              <option value="Raw Honey">Raw Honey</option>
+              <option value="Organic Jaggery">Organic Jaggery</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Healthy Boosters -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Add Healthy Boosters</label>
+          <div class="space-y-2">
+            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" class="addon-checkbox w-4 h-4 accent-orange-500 rounded" value="Chia Seeds" data-price="20" onchange="updateModalPrice()">
+                <span class="text-sm font-semibold text-slate-700">Soaked Chia Seeds</span>
+              </div>
+              <span class="text-xs font-bold text-slate-500">+₹20</span>
+            </label>
+            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" class="addon-checkbox w-4 h-4 accent-orange-500 rounded" value="Ginger & Mint Shot" data-price="15" onchange="updateModalPrice()">
+                <span class="text-sm font-semibold text-slate-700">Fresh Ginger & Mint</span>
+              </div>
+              <span class="text-xs font-bold text-slate-500">+₹15</span>
+            </label>
+            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" class="addon-checkbox w-4 h-4 accent-orange-500 rounded" value="Whey Isolate Scoop" data-price="55" onchange="updateModalPrice()">
+                <span class="text-sm font-semibold text-slate-700">Unflavored Whey Protein (24g)</span>
+              </div>
+              <span class="text-xs font-bold text-slate-500">+₹55</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 bg-slate-50 border-t border-slate-100 pb-safe">
+        <button onclick="confirmAddToCart()" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-orange-500/25 transition flex items-center justify-between px-6">
+          <span>Add to Cart</span>
+          <span id="modal-final-price">₹120</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nearby Juice Center Selector Modal -->
+  <div id="store-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-slate-900">Select Nearby Juice Center</h3>
+        <button onclick="toggleStoreModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">&times;</button>
+      </div>
+      <div id="store-list" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cart-drawer-backdrop" onclick="toggleCart(false)" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full sm:w-[420px] bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+      <div>
+        <h3 class="text-lg font-extrabold text-slate-900">Your Juice Bag</h3>
+        <p id="cart-store-label" class="text-xs text-slate-500">From Indiranagar Juice Bar</p>
+      </div>
+      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">&times;</button>
+    </div>
+
+    <div id="free-delivery-banner" class="px-5 py-2.5 bg-emerald-50 border-b border-emerald-100 text-xs font-semibold text-emerald-700">
+      Add ₹299 more for FREE chilled delivery!
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+    <div id="cart-footer" class="hidden border-t border-slate-100 p-5 bg-slate-50/70 space-y-4 pb-safe">
+      <div class="flex gap-2">
+        <input id="promo-input" type="text" placeholder="Promo code (try FRESH20)" class="flex-1 px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold uppercase outline-none focus:border-orange-400">
+        <button onclick="applyPromo()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition">Apply</button>
+      </div>
+      <p id="promo-msg" class="hidden text-xs font-semibold"></p>
+
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-slate-600">
+          <span>Item Total</span>
+          <span id="bill-subtotal">₹0</span>
+        </div>
+        <div id="discount-row" class="hidden flex justify-between text-emerald-600 font-medium">
+          <span>Promo Discount (20%)</span>
+          <span id="bill-discount">-₹0</span>
+        </div>
+        <div class="flex justify-between text-slate-600">
+          <span>Chilled Packaging & Delivery</span>
+          <span id="bill-delivery">₹20</span>
+        </div>
+        <div class="flex justify-between font-extrabold text-base text-slate-900 pt-2 border-t border-slate-200">
+          <span>To Pay</span>
+          <span id="bill-total">₹0</span>
+        </div>
+      </div>
+
+      <button onclick="placeOrder()" class="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-orange-500/25 transition">
+        Place Order • Pay on Delivery / UPI
+      </button>
+    </div>
+  </aside>
+
+  <!-- Order Tracking Confirmation Modal -->
+  <div id="order-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-7 text-center shadow-2xl">
+      <div class="w-20 h-20 mx-auto rounded-full bg-emerald-100 flex items-center justify-center text-4xl mb-4 animate-bounce">
+        🥤
+      </div>
+      <span class="inline-block px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full mb-2">Order #FP-4829 Confirmed</span>
+      <h3 class="text-2xl font-extrabold text-slate-900 mb-1">Squeezing Fresh Now!</h3>
+      <p class="text-sm text-slate-500 mb-6">Your chilled juices will arrive in approx. <strong id="order-eta" class="text-slate-800">15 mins</strong>.</p>
+
+      <div class="text-left bg-slate-50 rounded-2xl p-4 space-y-3 mb-6">
+        <div class="flex items-center gap-3">
+          <span class="w-6 h-6 rounded-full bg-emerald-500 text-white text-xs flex items-center justify-center font-bold">✓</span>
+          <span class="text-xs font-bold text-slate-800">Order received at juice bar</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="step-2-dot" class="w-6 h-6 rounded-full bg-orange-500 text-white text-xs flex items-center justify-center font-bold animate-pulse">2</span>
+          <span class="text-xs font-bold text-slate-800">Cold-pressing fresh fruits</span>
+        </div>
+        <div class="flex items-center gap-3 opacity-50" id="step-3-row">
+          <span id="step-3-dot" class="w-6 h-6 rounded-full bg-slate-300 text-white text-xs flex items-center justify-center font-bold">3</span>
+          <span class="text-xs font-semibold text-slate-700">Rider picking up chilled order</span>
+        </div>
+      </div>
+
+      <button onclick="closeOrderModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-2xl transition">
+        Done & Back to Menu
+      </button>
+    </div>
+  </div>
+
+  <!-- JavaScript Application Logic -->
+  <script>
+    // --- Verified Real Images & Store Data ---
+    const stores = [
+      { id: 1, name: "Indiranagar Juice Bar", distance: "0.6 km", eta: "15 mins", status: "Open Now", rating: "4.9" },
+      { id: 2, name: "Koramangala Citrus Hub", distance: "2.1 km", eta: "22 mins", status: "Open Now", rating: "4.8" },
+      { id: 3, name: "HSR Cold-Press Studio", distance: "3.4 km", eta: "28 mins", status: "Busy", rating: "4.7" },
+    ];
+
+    const categories = [
+      { id: "All", label: "All Drinks", icon: "✨" },
+      { id: "Cold-Pressed", label: "Cold-Pressed", icon: "🍊" },
+      { id: "Smoothies", label: "Smoothies", icon: "🍓" },
+      { id: "Detox", label: "Detox & Shots", icon: "🥬" },
+      { id: "Bowls", label: "Fruit Bowls", icon: "🥣" }
+    ];
+
+    const products = [
+      {
+        id: 101,
+        name: "Valencia Orange Sunrise",
+        category: "Cold-Pressed",
+        price: 130,
+        kcal: 112,
+        rating: 4.9,
+        sugarFree: true,
+        tag: "Bestseller",
+        emoji: "🍊",
+        image: "https://images.unsplash.com/photo-1707217361278-02cf3c6615f8?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        desc: "100% pure cold-pressed Valencia oranges with zero water or sugar."
+      },
+      {
+        id: 102,
+        name: "ABC Miracle Detox",
+        category: "Detox",
+        price: 145,
+        kcal: 98,
+        rating: 4.8,
+        sugarFree: true,
+        tag: "Immunity Boost",
+        emoji: "🥕",
+        image: "https://images.unsplash.com/photo-1528556860752-2a6a19a285a3?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        desc: "Fresh Kashmir Apple, Beetroot, Carrot & a zing of organic ginger."
+      },
+      {
+        id: 103,
+        name: "Watermelon Mint Cooler",
+        category: "Cold-Pressed",
+        price: 99,
+        kcal: 85,
+        rating: 4.7,
+        sugarFree: true,
+        tag: "Hydrating",
+        emoji: "🍉",
+        image: "https://images.unsplash.com/photo-1683166263544-e754e85c3e7c?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        desc: "Chilled sweet watermelon pressed with crushed garden mint & lime."
+      },
+      {
+        id: 104,
+        name: "Alphonso Mango Smoothie",
+        category: "Smoothies",
+        price: 175,
+        kcal: 240,
+        rating: 4.9,
+        sugarFree: false,
+        tag: "Thick & Creamy",
+        emoji: "🥭",
+        image: "https://images.unsplash.com/photo-1697642452436-9c40773cbcbb?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        desc: "Ratnagiri Alphonso blended with Greek yogurt, mango nectar & honey."
+      },
+      {
+        id: 105,
+        name: "Wild Strawberry Berry Shake",
+        category: "Smoothies",
+        price: 185,
+        kcal: 215,
+        rating: 4.9,
+        sugarFree: false,
+        tag: "Crowd Favorite",
+        emoji: "🍓",
+        image: "https://images.unsplash.com/photo-1507120366498-4656eaece7fa?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        desc: "Fresh Mahabaleshwar strawberries whipped with raspberries & oat milk."
+      },
+      {
+        id: 106,
+        name: "Green Goddess Kale Detox",
+        category: "Detox",
+        price: 155,
+        kcal: 76,
+        rating: 4.6,
+        sugarFree: true,
+        tag: "Zero Sugar",
+        emoji: "🥬",
+        image: "https://images.unsplash.com/photo-1654084767590-a38c7f0f5bd3?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        desc: "Spinach, cucumber, celery, green apple, and lemon electrolyte blend."
+      },
+      {
+        id: 107,
+        name: "Ruby Pomegranate Pure",
+        category: "Cold-Pressed",
+        price: 165,
+        kcal: 135,
+        rating: 4.8,
+        sugarFree: true,
+        tag: "Antioxidant Rich",
+        emoji: "🌺",
+        image: "https://images.unsplash.com/photo-1602860637860-fa3d04533a07?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        desc: "Freshly deseeded Bhagwa pomegranates pressed gently for max nutrition."
+      },
+      {
+        id: 108,
+        name: "Avocado Almond Shake",
+        category: "Smoothies",
+        price: 195,
+        kcal: 290,
+        rating: 4.9,
+        sugarFree: true,
+        tag: "Pre-Workout",
+        emoji: "🥑",
+        image: "https://images.unsplash.com/photo-1693042442021-41423615ce89?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        desc: "Creamy Hass avocado, ripe banana, roasted almond milk & dates."
+      },
+      {
+        id: 109,
+        name: "Tropical Acai & Chia Bowl",
+        category: "Bowls",
+        price: 225,
+        kcal: 310,
+        rating: 4.8,
+        sugarFree: true,
+        tag: "Superfood",
+        emoji: "🥣",
+        image: "https://images.unsplash.com/photo-1627308594190-a057cd4bfac8?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE4fHx8ZW58MHx8fHx8",
+        desc: "Chilled berry smoothie base topped with kiwi, banana, granola & chia."
+      }
+    ];
+
+    // --- State ---
+    let activeStore = stores[0];
+    let activeCategory = "All";
+    let searchQuery = "";
+    let sugarFreeOnly = false;
+    let cart = [];
+    let promoApplied = false;
+    let customizingProduct = null;
+    let selectedSize = { label: "Regular (300ml)", extra: 0 };
+
+    // --- Init ---
+    function init() {
+      renderCategories();
+      renderProducts();
+      renderStores();
+      updateCartUI();
+    }
+
+    // --- Mobile Bottom Navigation Handler ---
+    function setMobileNav(tab) {
+      document.querySelectorAll(".mobile-nav-btn").forEach(btn => {
+        const isMatch = btn.getAttribute("data-nav") === tab;
+        const pill = btn.querySelector(".nav-pill");
+        const label = btn.querySelector("span:last-child");
+        if (isMatch) {
+          btn.classList.remove("text-slate-500");
+          btn.classList.add("text-orange-600");
+          pill.classList.add("bg-orange-100/80");
+          label.classList.add("font-bold");
+        } else {
+          btn.classList.add("text-slate-500");
+          btn.classList.remove("text-orange-600");
+          pill.classList.remove("bg-orange-100/80");
+          label.classList.remove("font-bold");
+        }
+      });
+
+      if (tab === "home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (tab === "menu") {
+        document.getElementById("menu-section").scrollIntoView({ behavior: "smooth" });
+      } else if (tab === "search") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(() => {
+          const input = document.getElementById("search-input-mobile");
+          input.focus();
+        }, 250);
+      } else if (tab === "nearby") {
+        toggleStoreModal();
+      } else if (tab === "cart") {
+        toggleCart(true);
+      }
+    }
+
+    // --- Render Functions ---
+    function renderCategories() {
+      const container = document.getElementById("category-tabs");
+      container.innerHTML = categories.map(cat => {
+        const active = activeCategory === cat.id;
+        return `
+          <button onclick="setCategory('${cat.id}')" 
+            class="flex items-center gap-2 px-4 py-2 rounded-2xl text-sm font-bold whitespace-nowrap transition ${
+              active 
+                ? "bg-slate-900 text-white shadow-md" 
+                : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/70"
+            }">
+            <span>${cat.icon}</span>
+            <span>${cat.label}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const empty = document.getElementById("empty-state");
+      const countLabel = document.getElementById("item-count-label");
+
+      const filtered = products.filter(p => {
+        const matchesCat = activeCategory === "All" || p.category === activeCategory;
+        const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                              p.desc.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchesSugar = !sugarFreeOnly || p.sugarFree;
+        return matchesCat && matchesSearch && matchesSugar;
+      });
+
+      countLabel.textContent = `${filtered.length} fresh items`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(product => `
+        <article class="group bg-white rounded-3xl border border-slate-200/75 p-3.5 flex flex-col justify-between hover:shadow-xl hover:shadow-slate-200/70 hover:-translate-y-0.5 transition duration-200">
+          <div>
+            <!-- Real Photo Card Header -->
+            <div class="relative h-48 rounded-2xl bg-orange-50 overflow-hidden mb-3.5">
+              <img 
+                src="${product.image}" 
+                alt="${product.name}" 
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <!-- Fallback if offline -->
+              <div class="hidden w-full h-full items-center justify-center text-6xl bg-gradient-to-br from-orange-100 to-amber-50">${product.emoji}</div>
+
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15 pointer-events-none"></div>
+
+              <!-- Tag Badge -->
+              <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-slate-900 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs">
+                ${product.tag}
+              </span>
+
+              <!-- Veg Indicator -->
+              <span title="100% Pure Veg" class="absolute top-3 right-3 w-5 h-5 bg-white rounded-md border border-emerald-600 flex items-center justify-center shadow-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              </span>
+
+              <!-- Rating & Kcal Pill -->
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-bold">
+                <span class="bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded-lg text-slate-900 shadow-xs">★ ${product.rating}</span>
+                <span class="bg-black/65 backdrop-blur-sm text-white px-2 py-0.5 rounded-lg">${product.kcal} kcal</span>
+              </div>
+            </div>
+
+            <!-- Info -->
+            <h4 class="font-extrabold text-slate-900 text-base leading-snug mb-1 px-0.5">${product.name}</h4>
+            <p class="text-xs text-slate-500 line-clamp-2 mb-4 leading-relaxed px-0.5">${product.desc}</p>
+          </div>
+
+          <!-- Price + Action -->
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100 px-0.5">
+            <div>
+              <span class="text-lg font-extrabold text-slate-900">₹${product.price}</span>
+              ${product.sugarFree ? `<span class="block text-[10px] font-bold text-emerald-600">No Added Sugar</span>` : `<span class="block text-[10px] font-medium text-slate-400">Natural Sweeteners</span>`}
+            </div>
+            <button onclick="openCustomModal(${product.id})" 
+              class="px-4 py-2 bg-orange-50 hover:bg-orange-500 text-orange-600 hover:text-white border border-orange-200 hover:border-orange-500 rounded-xl text-xs font-extrabold transition">
+              + Customize
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderStores() {
+      const list = document.getElementById("store-list");
+      list.innerHTML = stores.map(store => {
+        const isSelected = store.id === activeStore.id;
+        return `
+          <button onclick="selectStore(${store.id})" class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center justify-between ${
+            isSelected ? "border-orange-500 bg-orange-50/50" : "border-slate-200 hover:border-slate-300"
+          }">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm text-slate-900">${store.name}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">${store.status}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">${store.distance} away • Est. ${store.eta} • ★ ${store.rating}</p>
+            </div>
+            <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${isSelected ? "border-orange-500" : "border-slate-300"}">
+              ${isSelected ? `<div class="w-2.5 h-2.5 rounded-full bg-orange-500"></div>` : ""}
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // --- Filters & Navigation ---
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      document.getElementById("search-input-desktop").value = val;
+      document.getElementById("search-input-mobile").value = val;
+      renderProducts();
+    }
+
+    function toggleSugarFree(checked) {
+      sugarFreeOnly = checked;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      searchQuery = "";
+      sugarFreeOnly = false;
+      document.getElementById("sugar-free-toggle").checked = false;
+      handleSearch("");
+      renderCategories();
+      renderProducts();
+    }
+
+    // --- Store Modal ---
+    function toggleStoreModal() {
+      document.getElementById("store-modal").classList.toggle("hidden");
+    }
+
+    function selectStore(id) {
+      activeStore = stores.find(s => s.id === id);
+      document.getElementById("active-store-name").textContent = activeStore.name;
+      document.getElementById("active-store-meta").textContent = `${activeStore.distance} • Delivery in ${activeStore.eta}`;
+      document.getElementById("cart-store-label").textContent = `From ${activeStore.name}`;
+      document.getElementById("order-eta").textContent = activeStore.eta;
+      renderStores();
+      toggleStoreModal();
+    }
+
+    // --- Customization Modal ---
+    function openCustomModal(productId) {
+      customizingProduct = products.find(p => p.id === productId);
+      selectedSize = { label: "Regular (300ml)", extra: 0 };
+
+      const modalImg = document.getElementById("modal-img");
+      modalImg.src = customizingProduct.image;
+      modalImg.alt = customizingProduct.name;
+      document.getElementById("modal-title").textContent = customizingProduct.name;
+      document.getElementById("modal-base-price").textContent = `Base price ₹${customizingProduct.price}`;
+
+      document.querySelectorAll(".addon-checkbox").forEach(cb => cb.checked = false);
+      selectOption("size", "Regular (300ml)", 0);
+      document.getElementById("custom-modal").classList.remove("hidden");
+    }
+
+    function closeCustomModal() {
+      document.getElementById("custom-modal").classList.add("hidden");
+    }
+
+    function selectOption(type, label, extra) {
+      if (type === "size") {
+        selectedSize = { label, extra };
+        document.querySelectorAll(".opt-btn-size").forEach(btn => {
+          const isMatch = btn.getAttribute("data-opt-size") === label;
+          btn.className = isMatch
+            ? "opt-btn-size border-2 border-orange-500 bg-orange-50 text-orange-700 rounded-xl p-3 text-left transition"
+            : "opt-btn-size border border-slate-200 hover:border-slate-300 rounded-xl p-3 text-left transition";
+        });
+      }
+      updateModalPrice();
+    }
+
+    function updateModalPrice() {
+      if (!customizingProduct) return;
+      let total = customizingProduct.price + selectedSize.extra;
+      document.querySelectorAll(".addon-checkbox:checked").forEach(cb => {
+        total += parseInt(cb.dataset.price, 10);
+      });
+      document.getElementById("modal-final-price").textContent = `₹${total}`;
+      return total;
+    }
+
+    function confirmAddToCart() {
+      const ice = document.getElementById("opt-ice").value;
+      const sugar = document.getElementById("opt-sugar").value;
+      const addons = Array.from(document.querySelectorAll(".addon-checkbox:checked")).map(cb => cb.value);
+      const unitPrice = updateModalPrice();
+
+      const customSummary = [selectedSize.label, ice, sugar, ...addons].join(" • ");
+
+      const existingIndex = cart.findIndex(item => item.product.id === customizingProduct.id && item.customSummary === customSummary);
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += 1;
+      } else {
+        cart.push({
+          uid: Date.now() + Math.random(),
+          product: customizingProduct,
+          customSummary,
+          unitPrice,
+          qty: 1
+        });
+      }
+
+      closeCustomModal();
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    // --- Cart Drawer & Checkout ---
+    function toggleCart(open) {
+      const drawer = document.getElementById("cart-drawer");
+      const backdrop = document.getElementById("cart-drawer-backdrop");
+      if (open) {
+        backdrop.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        backdrop.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    function updateQty(uid, delta) {
+      const idx = cart.findIndex(i => i.uid === uid);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function applyPromo() {
+      const input = document.getElementById("promo-input").value.trim().toUpperCase();
+      const msg = document.getElementById("promo-msg");
+      msg.classList.remove("hidden");
+
+      if (input === "FRESH20") {
+        promoApplied = true;
+        msg.textContent = "🎉 FRESH20 applied! You saved 20%.";
+        msg.className = "text-xs font-semibold text-emerald-600";
+      } else {
+        promoApplied = false;
+        msg.textContent = "Invalid code. Try FRESH20.";
+        msg.className = "text-xs font-semibold text-rose-500";
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+
+      document.getElementById("nav-cart-count").textContent = totalItems;
+
+      const mobileBadge = document.getElementById("mobile-nav-cart-badge");
+      if (totalItems > 0) {
+        mobileBadge.textContent = totalItems;
+        mobileBadge.classList.remove("hidden");
+      } else {
+        mobileBadge.classList.add("hidden");
+      }
+
+      const mobileBar = document.getElementById("mobile-cart-bar");
+      if (totalItems > 0) {
+        mobileBar.classList.remove("hidden");
+        document.getElementById("mobile-bar-qty").textContent = `${totalItems} item${totalItems > 1 ? 's' : ''}`;
+        document.getElementById("mobile-bar-total").textContent = `₹${subtotal}`;
+      } else {
+        mobileBar.classList.add("hidden");
+      }
+
+      const container = document.getElementById("cart-items-container");
+      const footer = document.getElementById("cart-footer");
+      const freeBanner = document.getElementById("free-delivery-banner");
+
+      if (cart.length === 0) {
+        footer.classList.add("hidden");
+        freeBanner.textContent = "Add ₹299 worth of juices for FREE delivery!";
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-20 h-20 rounded-full bg-orange-50 flex items-center justify-center text-4xl mb-3">🥤</div>
+            <h4 class="font-bold text-slate-800">Your juice bag is empty</h4>
+            <p class="text-xs text-slate-500 mt-1 max-w-[220px]">Add freshly cold-pressed juices or smoothies to start your order.</p>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove("hidden");
+
+      const deliveryFee = subtotal >= 299 ? 0 : 20;
+      if (subtotal >= 299) {
+        freeBanner.textContent = "🎉 Yay! You unlocked FREE chilled delivery!";
+      } else {
+        freeBanner.textContent = `Add ₹${299 - subtotal} more for FREE chilled delivery!`;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex gap-3 bg-white border border-slate-100 rounded-2xl p-3 shadow-xs">
+          <img src="${item.product.image}" alt="${item.product.name}" class="w-14 h-14 rounded-xl object-cover bg-orange-50 shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-start gap-2">
+              <h5 class="font-bold text-sm text-slate-900 truncate">${item.product.name}</h5>
+              <span class="font-extrabold text-sm text-slate-900">₹${item.unitPrice * item.qty}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${item.customSummary}</p>
+            <div class="flex items-center gap-3 mt-2.5">
+              <div class="inline-flex items-center bg-slate-100 rounded-lg">
+                <button onclick="updateQty(${item.uid}, -1)" class="px-2.5 py-0.5 font-bold text-slate-700 hover:text-orange-600">-</button>
+                <span class="text-xs font-extrabold px-1.5">${item.qty}</span>
+                <button onclick="updateQty(${item.uid}, 1)" class="px-2.5 py-0.5 font-bold text-slate-700 hover:text-orange-600">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      const discount = promoApplied ? Math.round(subtotal * 0.2) : 0;
+      const grandTotal = subtotal - discount + deliveryFee;
+
+      document.getElementById("bill-subtotal").textContent = `₹${subtotal}`;
+      document.getElementById("bill-delivery").textContent = deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`;
+      document.getElementById("bill-total").textContent = `₹${grandTotal}`;
+
+      const discountRow = document.getElementById("discount-row");
+      if (promoApplied) {
+        discountRow.classList.remove("hidden");
+        document.getElementById("bill-discount").textContent = `-₹${discount}`;
+      } else {
+        discountRow.classList.add("hidden");
+      }
+    }
+
+    function placeOrder() {
+      toggleCart(false);
+      document.getElementById("order-modal").classList.remove("hidden");
+
+      setTimeout(() => {
+        const step3 = document.getElementById("step-3-row");
+        const dot2 = document.getElementById("step-2-dot");
+        const dot3 = document.getElementById("step-3-dot");
+        if (step3) {
+          dot2.textContent = "✓";
+          dot2.className = "w-6 h-6 rounded-full bg-emerald-500 text-white text-xs flex items-center justify-center font-bold";
+          step3.classList.remove("opacity-50");
+          dot3.className = "w-6 h-6 rounded-full bg-orange-500 text-white text-xs flex items-center justify-center font-bold animate-pulse";
+        }
+      }, 3000);
+    }
+
+    function closeOrderModal() {
+      document.getElementById("order-modal").classList.add("hidden");
+      cart = [];
+      promoApplied = false;
+      document.getElementById("promo-input").value = "";
+      document.getElementById("promo-msg").classList.add("hidden");
+      updateCartUI();
+    }
+
+    init();
+  </script>
+</body>
+</html>
